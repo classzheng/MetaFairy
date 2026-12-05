@@ -32,21 +32,21 @@
 (* MetaFairy Syntax *)
 	<theorem> ::= "theorem", <opt>,
 	              [{<identity>, <opt>, ":=", <opt>, <expression>, <opt>, ",", <opt>}]
-	              <identity>, <opt>, ":=", <opt>, <expression>;
+	                <identity>, <opt>, ":=", <opt>, <expression>;
 	<variable> ::= "variable", <opt>,
 	               [{<identity>, <opt>, ["=", <opt>, <expression>], <opt>, ",", <opt>}]
-	               <identity>, <opt>, ["=", <opt>, <expression>];
+	                 <identity>, <opt>, ["=", <opt>, <expression>];
 	<parameter> ::= "parameter", <opt>,
 	                [{<identity>, <opt>, ":", <opt>, <expression>, <opt>, ",", <opt>}]
-	                <identity>, <opt>, ":", <opt>, <expression>;
+	                  <identity>, <opt>, ":", <opt>, <expression>;
 	<judgment> ::= <expression>, <opt>, ":", <opt>, <expression>;
 	<operator> ::= "Forall" | "Exists" | "lambda" | "mu";
 	<form> ::= <operator>, <opt>, "{",
 	           [{<opt>, (<judgment> | <identity>), <opt>, ",", <opt>}],
-	           <opt>, (<judgment> | <identity>), <opt>, "}", <opt>, <expression>;
+	             <opt>, (<judgment> | <identity>), <opt>, "}", <opt>, <expression>;
 	<idchain> ::= {<expression>, <opt>, "=", <opt>}, <expression>;
 	<sequent> ::= ":-", <opt>, {(<variable> | <judgment>), <opt>, ",", <opt>},
-	              (<variable> | <judgment>);
+	                            (<variable> | <judgment>);
 	<conjunction> ::= <opt>, ("->" | "/\\" | "\\/"), <opt>;
 	<expression> ::= <identity>
 	               | ("(", <expression>, ")")
