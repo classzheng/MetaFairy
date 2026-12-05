@@ -1,0 +1,88 @@
+(******************************************************************************
+ * MetaFairy: Seems to be written by an Idiot Ice Fairy.                      *
+ * @Author: classzheng@github                                                 *
+ * @Date: 2026.12.05 (latest upd)                                             *
+ * @Module: "metafairy.ebnf"                                                  *
+ ******************************************************************************)
+
+
+(* Extended BNF Foundation *)
+	<whitespace> ::= [{" "}];
+	<crlf>      ::= [{"\r" | "\n"}];
+	<digit>     ::= "0" | "1" | "2" | "3" | "4" | "5 | "6" | "7" | "8" | "9";
+	<alphabet>  ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
+	              | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R"
+	              | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z" | "a"
+	              | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+	              | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s"
+	              | "t" | "u" | "v" | "w" | "x" | "y" | "z";
+	<symbol>    ::= "|" | " " | "!" | "#" | "$" | "%" | "&" | "(" | ")"
+	              | "*" | "+" | "," | "-" | "." | "/" | ":" | ";" | ">"
+	              | "=" | "<" | "?" | "@" | "[" | "\" | "]" | "^" | "_"
+	              | "`" | "{" | "}" | "~";
+	<acceptchar> ::= <digit> | <alphabet> | "_" | "\'";
+	<identity>   ::= {<acceptchar>};
+	<naivestr>   ::= {[<digit> | <alphabet> | <symbol> | <whitespace> | <crlf>]};
+	<comment>    ::= "(*", <naivestr>, "*)";
+	<opt>        ::= [{<crlf> | <whitespace> | <comment>}];
+
+
+
+
+(* MetaFairy Syntax *)
+	<theorem> ::= "theorem", <opt>,
+	              [{<identity>, <opt>, ":=", <opt>, <expression>, <opt>, ",", <opt>}]
+	              <identity>, <opt>, ":=", <opt>, <expression>;
+	<variable> ::= "variable", <opt>,
+	               [{<identity>, <opt>, ["=", <opt>, <expression>], <opt>, ",", <opt>}]
+	               <identity>, <opt>, ["=", <opt>, <expression>];
+	<parameter> ::= "parameter", <opt>,
+	                [{<identity>, <opt>, ":", <opt>, <expression>, <opt>, ",", <opt>}]
+	                <identity>, <opt>, ":", <opt>, <expression>;
+	<judgment> ::= <expression>, <opt>, ":", <opt>, <expression>;
+	<operator> ::= "Forall" | "Exists" | "lambda" | "mu";
+	<form> ::= <operator>, <opt>, "{",
+	           [{<opt>, (<judgment> | <identity>), <opt>, ",", <opt>}],
+	           <opt>, (<judgment> | <identity>), <opt>, "}", <opt>, <expression>;
+	<idchain> ::= {<expression>, <opt>, "=", <opt>}, <expression>;
+	<sequent> ::= ":-", <opt>, {(<variable> | <judgment>), <opt>, ",", <opt>},
+	              (<variable> | <judgment>);
+	<conjunction> ::= <opt>, ("->" | "/\\" | "\\/"), <opt>;
+	<expression> ::= <identity>
+	               | ("(", <expression>, ")")
+	               | <expression>, <conjuction>, <expression>
+	               | <form>;
+	<statement> ::= <opt>, (<theorem> | <variable> | <parameter> | <seqeunt>),
+	                <opt>, ".", <opt>;
+	<grammar> ::= {[<statement>]};
+
+
+(******************************************************************************
+
+theorem tautology := Forall {P : Universe} P -> P.
+  :- (lambda {P : Universe} (
+       lambda {hyp : P} hyp
+     )) : tautology.
+
+theorem idiot := Id (add 1 1) 2.
+  :- add 1 1 = add 1 (Succ 0)
+             = Succ (add 1 0)
+             = Succ 1
+             = Succ Succ 0    = 2.
+  :- idiot = Id (add 1 1) 2 = Id 2 2 = reflexity 2.
+  :- rfl 2 : idiot.
+
+parameter P:Universe, Q:Universe.
+theorem syllogism := (P /\ (P -> Q)) -> Q.
+  :- (lambda {syl : (P /\ (P -> Q))}
+       (proj 2 syl) (proj 1 syl)
+     ) : syllogism.                         (* Local Theorem *)
+
+theorem syllogism' := Forall {P:Universe, Q:Universe} (P /\ (P -> Q)) -> Q.
+  :- (lambda {P:Universe, Q:Universe}
+       (lambda {syl : (P /\ (P -> Q))}
+         (proj 2 syl) (proj 1 syl)
+       )
+     ) : syllogism'.
+
+*******************************************************************************)
